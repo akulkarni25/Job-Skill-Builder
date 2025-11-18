@@ -12,6 +12,7 @@ const pdfParse = require("pdf-parse");
 const mammoth = require("mammoth");
 const fetch = (...args) => import("node-fetch").then(({ default: fetch }) => fetch(...args));
 const elevatorRoutes = require("./elevatorRoutes");
+const codingCoachRoutes = require("./codingCoachRoutes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const openaiClient = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
@@ -43,6 +44,7 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use(express.json());
 app.use("/api", elevatorRoutes);
+app.use("/api", codingCoachRoutes);
 app.use(express.static("public", { index: false })); // Serve frontend files
 
 // ---------- File paths ----------
